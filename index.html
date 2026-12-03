@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Пульс Вінниччини — новини Вінниці та Вінницької області.">
+<title>Пульс Вінниччини — новини регіону</title>
+<style>
+:root{--navy:#102744;--red:#d71920;--ink:#172334;--muted:#687587;--paper:#f4f6f9;--line:#e4e8ee}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+.top{background:var(--navy);color:#fff;font-size:13px}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+.masthead{background:#fff;border-bottom:1px solid var(--line)}.brandrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
+.brand{display:flex;align-items:center;gap:14px}.logo{width:62px;height:62px;background:var(--red);color:#fff;border-radius:18px 18px 18px 4px;display:grid;place-items:center;font-size:31px;font-weight:900;transform:rotate(-3deg)}
+.brand h1{font-size:clamp(25px,4vw,43px);line-height:.98;margin:0;font-weight:900;letter-spacing:-1.5px}.brand h1 span{color:var(--red);display:block}.tagline{font-size:17px;color:var(--muted);border-left:3px solid var(--red);padding-left:17px;max-width:240px}
+nav{background:var(--navy);color:#fff}nav .wrap{display:flex;gap:4px;overflow:auto}nav button{background:transparent;color:#fff;border:0;padding:14px 15px;font-weight:700;white-space:nowrap;cursor:pointer;font-size:14px}nav button:hover,nav button.active{background:var(--red)}
+.breaking{margin:15px 0;background:#fff;border:1px solid #f0d6d7;border-radius:7px;display:flex;align-items:center;gap:13px;padding:10px 14px}.breaking b{background:var(--red);color:#fff;padding:5px 10px;border-radius:4px;white-space:nowrap}.breaking span{font-weight:700}
+main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;display:flex;align-items:center;gap:10px}.section-title:before{content:"";height:22px;width:5px;background:var(--red);border-radius:3px}
+.hero-grid{display:grid;grid-template-columns:1.55fr 1fr .82fr;gap:17px}.hero{min-height:390px;position:relative;border-radius:9px;overflow:hidden;background:#263c55;color:#fff;display:flex;align-items:end}.hero img{position:absolute;width:100%;height:100%;object-fit:cover;inset:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 25%,rgba(5,17,31,.88))}.hero-content{position:relative;z-index:1;padding:23px}.tag{display:inline-block;background:var(--red);color:#fff;padding:4px 9px;border-radius:4px;font-size:12px;font-weight:800;margin-bottom:10px}.hero h2{font-size:clamp(24px,3vw,34px);line-height:1.12;margin:0 0 9px}.meta{font-size:12px;opacity:.85}
+.story-list{display:grid;gap:12px}.story{background:#fff;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:112px 1fr;min-height:112px;border:1px solid var(--line)}.story img{width:112px;height:100%;min-height:112px;object-fit:cover}.story div{padding:10px}.story h3{font-size:15px;line-height:1.25;margin:0 0 7px}.story small{color:var(--muted)}
+.sidebar{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.sidehead{background:var(--red);color:#fff;padding:12px 15px;font-weight:800}.rank{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:14px;font-weight:700}.rank:last-child{border:0}.num{background:#fce7e8;color:var(--red);width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.card img{width:100%;height:145px;object-fit:cover;display:block}.card-body{padding:12px}.card h3{font-size:16px;line-height:1.25;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0 0 8px}.card small{color:var(--muted)}
+.tools{display:flex;gap:10px;align-items:center}.search{border:1px solid var(--line);border-radius:22px;padding:10px 14px;width:210px;font-size:14px}.admin-btn,.primary{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}.admin-panel{display:none;background:#fff;border:1px solid var(--line);padding:18px;border-radius:9px;margin:18px 0}.admin-panel.open{display:block}.admin-panel form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit}.admin-panel textarea{grid-column:1/-1;min-height:75px}.admin-panel button{justify-self:start}.empty{background:#fff;padding:25px;border-radius:8px;color:var(--muted);text-align:center}
+footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}footer strong{color:#fff}footer p{margin:7px 0;font-size:13px}
+@media(max-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr}.sidebar{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:min(100% - 22px,1180px)}.brandrow{align-items:flex-start;flex-direction:column}.tagline{display:none}.tools{width:100%}.search{flex:1;min-width:0}.hero-grid{grid-template-columns:1fr}.hero{min-height:330px}.story-list{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card img{height:110px}.card h3{font-size:14px}.breaking{align-items:flex-start;font-size:13px}.admin-panel form{grid-template-columns:1fr}.admin-panel textarea{grid-column:auto}}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><span>📍 Вінниця та Вінницька область</span><span>Незалежні новини регіону</span></div></div>
+<header class="masthead"><div class="wrap brandrow">
+  <a class="brand" href="#" aria-label="Пульс Вінниччини — головна"><div class="logo">〽</div><h1>Пульс <span>Вінниччини</span></h1></a>
+  <div class="tagline">Новини, які важливі для вас</div>
+  <div class="tools"><input class="search" id="search" type="search" placeholder="Пошук новин..." aria-label="Пошук новин"><button class="admin-btn" id="adminToggle">Додати новину</button></div>
+</div></header>
+<nav><div class="wrap" id="nav">
+<button class="active" data-cat="Усі">Головна</button><button data-cat="Вінниця">Вінниця</button><button data-cat="Райони області">Райони області</button><button data-cat="Політика">Політика</button><button data-cat="Надзвичайні події">Надзвичайні події</button><button data-cat="Суспільство">Суспільство</button><button data-cat="Економіка">Економіка</button><button data-cat="Культура">Культура</button>
+</div></nav>
+<div class="wrap"><div class="breaking"><b>⚡ ТЕРМІНОВО</b><span id="ticker">Пульс Вінниччини — стежте за головними подіями регіону</span></div></div>
+<main class="wrap">
+<section class="admin-panel" id="adminPanel">
+<h2 class="section-title">Опублікувати новину</h2>
+<p style="color:#687587;font-size:13px;margin-top:-5px">Демо-режим: новини зберігаються у цьому браузері на цьому пристрої.</p>
+<form id="newsForm">
+<input name="title" placeholder="Заголовок новини" required maxlength="120">
+<select name="category"><option>Вінниця</option><option>Райони області</option><option>Політика</option><option>Надзвичайні події</option><option>Суспільство</option><option>Економіка</option><option>Культура</option></select>
+<input name="image" placeholder="Посилання на фото (необов’язково)">
+<textarea name="summary" placeholder="Короткий опис новини" required maxlength="350"></textarea>
+<button class="primary" type="submit">Опублікувати</button>
+</form></section>
+<h2 class="section-title">Головні новини</h2>
+<div class="hero-grid">
+<article class="hero" id="hero">
+<img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=1200&q=85" alt="Вінниця, міський краєвид">
+<div class="hero-content"><span class="tag">ГОЛОВНА ТЕМА</span><h2>Вінниччина: важливі події та новини регіону</h2><div class="meta">Пульс Вінниччини · Огляд дня</div></div>
+</article>
+<div class="story-list" id="latestStories">
+<article class="story"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=400&q=80" alt=""><div><h3>Громади Вінниччини: що відбувається у регіоні</h3><small>Райони області · Огляд</small></div></article>
+<article class="story"><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=400&q=80" alt=""><div><h3>Події, ініціативи та зміни у житті громад</h3><small>Суспільство · Огляд</small></div></article>
+<article class="story"><img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=400&q=80" alt=""><div><h3>Нові можливості для місцевого бізнесу</h3><small>Економіка · Огляд</small></div></article>
+</div>
+<aside class="sidebar"><div class="sidehead">★ Найактуальніше</div><div class="rank"><span class="num">1</span><span>Головні події Вінниці та області</span></div><div class="rank"><span class="num">2</span><span>Новини громад і районів</span></div><div class="rank"><span class="num">3</span><span>Оголошення та важлива інформація</span></div><div class="rank"><span class="num">4</span><span>Культурне життя Вінниччини</span></div></aside>
+</div>
+<h2 class="section-title" id="feedTitle">Останні публікації</h2>
+<div class="cards" id="feed"></div>
+</main>
+<footer><div class="wrap"><strong>Пульс Вінниччини</strong><p>Новини Вінниці та Вінницької області.</p><p>Матеріали на цій демонстраційній сторінці є прикладами оформлення, а не підтвердженими новинами.</p><p>© <span id="year"></span> Пульс Вінниччини</p></div></footer>
+<script>
+const samples=[
+{title:"У Вінниці тривають міські ініціативи з благоустрою",category:"Вінниця",summary:"Розповідаємо про міські простори, інфраструктуру та зміни, які обговорюють мешканці.",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=80"},
+{title:"Громади області діляться досвідом місцевих проєктів",category:"Райони області",summary:"Місцеві ініціативи, розвиток громад та важливі рішення на місцях.",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=80"},
+{title:"Що важливо знати мешканцям: рішення та пояснення",category:"Суспільство",summary:"Зібрали теми, що впливають на повсякденне життя жителів Вінниччини.",image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=80"},
+{title:"Місцевий бізнес: нові ідеї та перспективи",category:"Економіка",summary:"Огляд підприємництва, робочих місць та економічних можливостей області.",image:"https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=80"},
+{title:"Культурні події та дозвілля у Вінницькій області",category:"Культура",summary:"Добірка культурних тем, мистецьких ініціатив та подій регіону.",image:"https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80"},
+{title:"Безпека громади: корисні контакти та рекомендації",category:"Надзвичайні події",summary:"Публікуйте перевірену інформацію та користуйтеся повідомленнями офіційних служб.",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80"}
+];
+let custom=[];try{custom=JSON.parse(localStorage.getItem("pulsVinnytsiaNews")||"[]")}catch(e){}
+let active="Усі";
+const feed=document.getElementById("feed"), search=document.getElementById("search");
+function render(){
+ const q=search.value.trim().toLocaleLowerCase("uk");
+ const all=[...custom,...samples].filter(n=>(active==="Усі"||n.category===active)&&(`${n.title} ${n.summary} ${n.category}`).toLocaleLowerCase("uk").includes(q));
+ feed.innerHTML="";
+ if(!all.length){feed.innerHTML='<div class="empty">За вашим запитом новин не знайдено.</div>';return}
+ all.forEach(n=>{const card=document.createElement("article");card.className="card";const img=document.createElement("img");img.src=n.image||"https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80";img.alt="Ілюстрація до новини";img.onerror=()=>{img.style.display="none"};const body=document.createElement("div");body.className="card-body";const tag=document.createElement("span");tag.className="tag";tag.textContent=n.category;const h=document.createElement("h3");h.textContent=n.title;const p=document.createElement("p");p.textContent=n.summary;const small=document.createElement("small");small.textContent=n.date||"Приклад матеріалу";body.append(tag,h,p,small);card.append(img,body);feed.append(card)});
+}
+document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("feedTitle").textContent=active==="Усі"?"Останні публікації":active;render()});
+search.addEventListener("input",render);
+document.getElementById("adminToggle").addEventListener("click",()=>document.getElementById("adminPanel").classList.toggle("open"));
+document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);const n={title:f.get("title").trim(),category:f.get("category"),image:f.get("image").trim(),summary:f.get("summary").trim(),date:new Date().toLocaleDateString("uk-UA")};custom.unshift(n);try{localStorage.setItem("pulsVinnytsiaNews",JSON.stringify(custom))}catch(err){alert("Не вдалося зберегти новину в браузері.")}e.target.reset();document.getElementById("adminPanel").classList.remove("open");active="Усі";document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Усі"));render();window.scrollTo({top:document.getElementById("feedTitle").offsetTop-20,behavior:"smooth"})});
+document.getElementById("year").textContent=new Date().getFullYear();render();
+</script>
+</body>
+</html>
