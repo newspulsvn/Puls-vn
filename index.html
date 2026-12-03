@@ -47,7 +47,8 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 <input name="image" placeholder="Посилання на фото (необов’язково)">
 <textarea name="summary" placeholder="Короткий опис новини" required maxlength="350"></textarea>
 <button class="primary" type="submit">Опублікувати</button>
-</form></section>
+</form>
+</section>
 <h2 class="section-title">Головні новини</h2>
 <div class="hero-grid">
 <article class="hero" id="hero">
@@ -62,11 +63,21 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 <aside class="sidebar"><div class="sidehead">★ Найактуальніше</div><div class="rank"><span class="num">1</span><span>Головні події Вінниці та області</span></div><div class="rank"><span class="num">2</span><span>Новини громад і районів</span></div><div class="rank"><span class="num">3</span><span>Оголошення та важлива інформація</span></div><div class="rank"><span class="num">4</span><span>Культурне життя Вінниччини</span></div></aside>
 </div>
 <h2 class="section-title" id="feedTitle">Останні публікації</h2>
-<div class="cards" id="feed"></div>
+<div class="cards" id="feed"><div class="empty">Завантаження публікацій...</div></div>
 </main>
 <footer><div class="wrap"><strong>Пульс Вінниччини</strong><p>Новини Вінниці та Вінницької області.</p><p>Матеріали на цій демонстраційній сторінці є прикладами оформлення, а не підтвердженими новинами.</p><p>© <span id="year"></span> Пульс Вінниччини</p></div></footer>
+
+<!-- Supabase library: publishable key is safe for browser use when RLS is configured -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const samples=[
+// ВСТАВ СЮДИ СВІЙ Project URL та sb_publishable_ ключ із Supabase.
+// Не використовуй sb_secret_ або service_role key у браузері.
+const SUPABASE_URL = 'https://jwjqfgcqfjtecuorjivt.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_RuELR1aBupOyiNn1Qm9HaQ_-6e3LoTt';
+
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const samples = [
 {title:"У Вінниці тривають міські ініціативи з благоустрою",category:"Вінниця",summary:"Розповідаємо про міські простори, інфраструктуру та зміни, які обговорюють мешканці.",image:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=700&q=80"},
 {title:"Громади області діляться досвідом місцевих проєктів",category:"Райони області",summary:"Місцеві ініціативи, розвиток громад та важливі рішення на місцях.",image:"https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=700&q=80"},
 {title:"Що важливо знати мешканцям: рішення та пояснення",category:"Суспільство",summary:"Зібрали теми, що впливають на повсякденне життя жителів Вінниччини.",image:"https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=700&q=80"},
@@ -74,21 +85,124 @@ const samples=[
 {title:"Культурні події та дозвілля у Вінницькій області",category:"Культура",summary:"Добірка культурних тем, мистецьких ініціатив та подій регіону.",image:"https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=700&q=80"},
 {title:"Безпека громади: корисні контакти та рекомендації",category:"Надзвичайні події",summary:"Публікуйте перевірену інформацію та користуйтеся повідомленнями офіційних служб.",image:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80"}
 ];
-let custom=[];try{custom=JSON.parse(localStorage.getItem("pulsVinnytsiaNews")||"[]")}catch(e){}
-let active="Усі";
-const feed=document.getElementById("feed"), search=document.getElementById("search");
-function render(){
- const q=search.value.trim().toLocaleLowerCase("uk");
- const all=[...custom,...samples].filter(n=>(active==="Усі"||n.category===active)&&(`${n.title} ${n.summary} ${n.category}`).toLocaleLowerCase("uk").includes(q));
- feed.innerHTML="";
- if(!all.length){feed.innerHTML='<div class="empty">За вашим запитом новин не знайдено.</div>';return}
- all.forEach(n=>{const card=document.createElement("article");card.className="card";const img=document.createElement("img");img.src=n.image||"https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=700&q=80";img.alt="Ілюстрація до новини";img.onerror=()=>{img.style.display="none"};const body=document.createElement("div");body.className="card-body";const tag=document.createElement("span");tag.className="tag";tag.textContent=n.category;const h=document.createElement("h3");h.textContent=n.title;const p=document.createElement("p");p.textContent=n.summary;const small=document.createElement("small");small.textContent=n.date||"Приклад матеріалу";body.append(tag,h,p,small);card.append(img,body);feed.append(card)});
+
+let custom = [];
+try { custom = JSON.parse(localStorage.getItem("pulsVinnytsiaNews") || "[]"); } catch(e) {}
+let databaseNews = [];
+let active = "Усі";
+const feed = document.getElementById("feed");
+const search = document.getElementById("search");
+
+function render() {
+  const q = search.value.trim().toLocaleLowerCase("uk");
+  const all = [...custom, ...databaseNews, ...samples].filter(n =>
+    (active === "Усі" || n.category === active) &&
+    (`${n.title} ${n.summary} ${n.category}`).toLocaleLowerCase("uk").includes(q)
+  );
+  feed.innerHTML = "";
+  if (!all.length) {
+    feed.innerHTML = '<div class="empty">За вашим запитом новин не знайдено.</div>';
+    return;
+  }
+  all.forEach(n => {
+    const card = document.createElement("article");
+    card.className = "card";
+    if (n.image) {
+      const img = document.createElement("img");
+      img.src = n.image;
+      img.alt = "Ілюстрація до новини";
+      img.onerror = () => { img.style.display = "none"; };
+      card.append(img);
+    }
+    const body = document.createElement("div");
+    body.className = "card-body";
+    const tag = document.createElement("span");
+    tag.className = "tag";
+    tag.textContent = n.category || "Вінниця";
+    const h = document.createElement("h3");
+    h.textContent = n.title || "Без заголовка";
+    const p = document.createElement("p");
+    p.textContent = n.summary || "";
+    const small = document.createElement("small");
+    small.textContent = n.date || "Публікація";
+    body.append(tag, h, p, small);
+    card.append(body);
+    feed.append(card);
+  });
 }
-document.getElementById("nav").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;active=b.dataset.cat;document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x===b));document.getElementById("feedTitle").textContent=active==="Усі"?"Останні публікації":active;render()});
-search.addEventListener("input",render);
-document.getElementById("adminToggle").addEventListener("click",()=>document.getElementById("adminPanel").classList.toggle("open"));
-document.getElementById("newsForm").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);const n={title:f.get("title").trim(),category:f.get("category"),image:f.get("image").trim(),summary:f.get("summary").trim(),date:new Date().toLocaleDateString("uk-UA")};custom.unshift(n);try{localStorage.setItem("pulsVinnytsiaNews",JSON.stringify(custom))}catch(err){alert("Не вдалося зберегти новину в браузері.")}e.target.reset();document.getElementById("adminPanel").classList.remove("open");active="Усі";document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active",x.dataset.cat==="Усі"));render();window.scrollTo({top:document.getElementById("feedTitle").offsetTop-20,behavior:"smooth"})});
-document.getElementById("year").textContent=new Date().getFullYear();render();
+
+async function loadNewsFromSupabase() {
+  const { data, error } = await supabaseClient
+    .from("news")
+    .select("id, title, content, created_at")
+    .eq("published", true)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    console.error("Помилка завантаження новин із Supabase:", error);
+    return;
+  }
+
+  databaseNews = (data || []).map(item => ({
+    title: item.title || "Без заголовка",
+    category: "Вінниця",
+    summary: item.content || "",
+    image: "",
+    date: item.created_at
+      ? new Date(item.created_at).toLocaleDateString("uk-UA")
+      : "Публікація"
+  }));
+  render();
+}
+
+document.getElementById("nav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-cat]");
+  if (!b) return;
+  active = b.dataset.cat;
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x === b));
+  document.getElementById("feedTitle").textContent = active === "Усі" ? "Останні публікації" : active;
+  render();
+});
+
+search.addEventListener("input", render);
+
+document.getElementById("adminToggle").addEventListener("click", () => {
+  document.getElementById("adminPanel").classList.toggle("open");
+});
+
+document.getElementById("newsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const n = {
+    title: f.get("title").trim(),
+    category: f.get("category"),
+    image: f.get("image").trim(),
+    summary: f.get("summary").trim(),
+    date: new Date().toLocaleDateString("uk-UA")
+  };
+  custom.unshift(n);
+  try {
+    localStorage.setItem("pulsVinnytsiaNews", JSON.stringify(custom));
+  } catch(err) {
+    alert("Не вдалося зберегти новину в браузері.");
+  }
+  e.target.reset();
+  document.getElementById("adminPanel").classList.remove("open");
+  active = "Усі";
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x.dataset.cat === "Усі"));
+  document.getElementById("feedTitle").textContent = "Останні публікації";
+  render();
+  window.scrollTo({top:document.getElementById("feedTitle").offsetTop - 20, behavior:"smooth"});
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+render();
+loadNewsFromSupabase();
 </script>
 </body>
 </html>
+'''
+
+path = Path("/mnt/data/index_puls_vinnytsia_fixed.html")
+path.write_text(html, encoding="utf-8")
+print(f"Створено файл: {path} ({path.stat().st_size} байт)")
