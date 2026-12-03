@@ -21,15 +21,26 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .story-list{display:grid;gap:12px}.story{background:#fff;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:112px 1fr;min-height:112px;border:1px solid var(--line);cursor:pointer}.story img{width:112px;height:100%;min-height:112px;object-fit:cover}.story div{padding:10px}.story h3{font-size:15px;line-height:1.25;margin:0 0 7px}.story small{color:var(--muted)}
 .sidebar{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.sidehead{background:var(--red);color:#fff;padding:12px 15px;font-weight:800}.rank{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:14px;font-weight:700;cursor:pointer}.rank:hover{background:#fafbfd}.rank:last-child{border:0}.num{background:#fce7e8;color:var(--red);width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .15s ease}.card:hover{transform:translateY(-2px)}.card img{width:100%;height:145px;object-fit:cover;display:block}.card-body{padding:12px}.card h3{font-size:16px;line-height:1.25;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card small{color:var(--muted)}
-.tools{display:flex;gap:10px;align-items:center}.search{border:1px solid var(--line);border-radius:22px;padding:10px 14px;width:210px;font-size:14px}.admin-btn,.primary{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px}
+.tools{display:flex;gap:10px;align-items:center}.search{border:1px solid var(--line);border-radius:22px;padding:10px 14px;width:210px;font-size:14px}
+.admin-btn,.primary{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
+.secondary{border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 12px;border-radius:6px;font-weight:700;cursor:pointer;font-size:13px}
+.danger{border:1px solid #f3c6c8;background:#fff5f5;color:var(--red);padding:6px 10px;border-radius:5px;font-weight:700;cursor:pointer;font-size:12px}
+.edit-mini{border:1px solid var(--line);background:#f8fafc;color:var(--navy);padding:6px 10px;border-radius:5px;font-weight:700;cursor:pointer;font-size:12px}
 .admin-panel{display:none;background:#fff;border:1px solid var(--line);padding:18px;border-radius:9px;margin:18px 0}.admin-panel.open{display:block}
-.admin-panel form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit}.admin-panel textarea{grid-column:1/-1;min-height:95px}.admin-panel button{justify-self:start}
-.admin-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+.admin-panel form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-panel input,.admin-panel textarea,.admin-panel select{width:100%;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit}.admin-panel textarea{grid-column:1/-1;min-height:100px}
+.file-box{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.file-box input[type=file]{padding:7px;background:#f8fafc}
+.form-actions{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.admin-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.manage-list{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+.manage-list h3{font-size:16px;margin:0 0 10px}
+.manage-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:6px;margin-bottom:8px;background:#fafbfd}
+.manage-item-info{min-width:0;flex:1}.manage-item-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.manage-item-meta{font-size:12px;color:var(--muted)}
+.manage-item-btns{display:flex;gap:6px;flex:none}
 .empty{background:#fff;padding:25px;border-radius:8px;color:var(--muted);text-align:center;grid-column:1/-1}
 .modal{position:fixed;inset:0;background:rgba(5,17,31,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.modal-box{background:#fff;border-radius:10px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative}.modal-close{position:sticky;top:0;float:right;border:0;background:#f0f2f6;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.modal-box img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:12px 0}.modal-body{white-space:pre-line;color:var(--ink)}
 footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}footer strong{color:#fff}footer p{margin:7px 0;font-size:13px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr}.sidebar{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.wrap{width:min(100% - 22px,1180px)}.brandrow{align-items:flex-start;flex-direction:column}.tagline{display:none}.tools{width:100%}.search{flex:1;min-width:0}.hero-grid{grid-template-columns:1fr}.hero{min-height:330px}.story-list{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card img{height:110px}.card h3{font-size:14px}.breaking{align-items:flex-start;font-size:13px}.admin-panel form{grid-template-columns:1fr}.admin-panel textarea{grid-column:auto}}
+@media(max-width:600px){.wrap{width:min(100% - 22px,1180px)}.brandrow{align-items:flex-start;flex-direction:column}.tagline{display:none}.tools{width:100%}.search{flex:1;min-width:0}.hero-grid{grid-template-columns:1fr}.hero{min-height:330px}.story-list{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card img{height:110px}.card h3{font-size:14px}.breaking{align-items:flex-start;font-size:13px}.admin-panel form{grid-template-columns:1fr}.admin-panel textarea,.form-actions{grid-column:auto}.manage-item{flex-direction:column;align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -37,7 +48,7 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 <header class="masthead"><div class="wrap brandrow">
   <a class="brand" href="#" aria-label="Пульс Вінниччини — головна"><div class="logo">〽</div><h1>Пульс <span>Вінниччини</span></h1></a>
   <div class="tagline">Новини, які важливі для вас</div>
-  <div class="tools"><input class="search" id="search" type="search" placeholder="Пошук новин..." aria-label="Пошук новин"><button class="admin-btn" id="adminToggle">Додати новину</button></div>
+  <div class="tools"><input class="search" id="search" type="search" placeholder="Пошук новин..." aria-label="Пошук новин"><button class="admin-btn" id="adminToggle">Редакція</button></div>
 </div></header>
 <nav><div class="wrap" id="nav">
 <button class="active" data-cat="Усі">Головна</button><button data-cat="Новини">Новини</button><button data-cat="Вінниця">Вінниця</button><button data-cat="Райони області">Райони області</button><button data-cat="Політика">Політика</button><button data-cat="Надзвичайні події">Надзвичайні події</button><button data-cat="Суспільство">Суспільство</button><button data-cat="Економіка">Економіка</button><button data-cat="Культура">Культура</button>
@@ -45,29 +56,31 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 <div class="wrap"><div class="breaking"><b>⚡ ТЕРМІНОВО</b><span id="ticker">Пульс Вінниччини — стежте за головними подіями регіону</span></div></div>
 <main class="wrap">
 <section class="admin-panel" id="adminPanel">
-  <!-- Блок входу для редакторів -->
+  <!-- Вхід -->
   <div id="loginView">
     <h2 class="section-title" style="margin-top:0">Вхід для редакції</h2>
     <form id="loginForm">
       <input name="email" type="email" placeholder="Ваш Email" required>
       <input name="password" type="password" placeholder="Пароль" required>
-      <button class="primary" type="submit">Увійти</button>
+      <div class="form-actions"><button class="primary" type="submit">Увійти</button></div>
     </form>
     <p id="loginStatus" style="margin:10px 0 0;font-size:13px;color:#d71920"></p>
   </div>
 
-  <!-- Форма публікації (видна лише після входу) -->
+  <!-- Кабінет редактора -->
   <div id="editorView" style="display:none">
     <div class="admin-bar">
-      <h2 class="section-title" style="margin:0">Опублікувати новину</h2>
+      <h2 class="section-title" id="editorHeading" style="margin:0">Опублікувати новину</h2>
       <div style="display:flex;align-items:center;gap:10px">
         <span id="userEmail" style="font-size:13px;color:#687587"></span>
         <button type="button" class="secondary" id="logoutBtn">Вийти</button>
       </div>
     </div>
+
     <form id="newsForm">
-      <input name="title" placeholder="Заголовок новини" required maxlength="160">
-      <select name="category">
+      <input type="hidden" name="edit_id" id="editId">
+      <input name="title" id="fieldTitle" placeholder="Заголовок новини" required maxlength="160">
+      <select name="category" id="fieldCategory">
         <option>Новини</option>
         <option>Вінниця</option>
         <option>Райони області</option>
@@ -77,11 +90,24 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
         <option>Економіка</option>
         <option>Культура</option>
       </select>
-      <input name="image_url" type="url" placeholder="Посилання на фото (https://...)">
-      <textarea name="content" placeholder="Текст новини" required></textarea>
-      <button class="primary" type="submit">Опублікувати</button>
+      <input name="image_url" id="fieldImageUrl" type="url" placeholder="Посилання на фото (https://...)">
+      <label class="file-box">
+        <span>Або завантажити фото з телефону / ПК:</span>
+        <input type="file" id="imageFile" accept="image/*">
+      </label>
+      <textarea name="content" id="fieldContent" placeholder="Текст новини" required></textarea>
+      <div class="form-actions">
+        <button class="primary" type="submit" id="submitBtn">Опублікувати</button>
+        <button type="button" class="secondary" id="cancelEditBtn" style="display:none">Скасувати редагування</button>
+      </div>
     </form>
     <p id="formStatus" style="margin:10px 0 0;font-size:13px;color:#687587"></p>
+
+    <!-- Список усіх новин для редагування/видалення -->
+    <div class="manage-list">
+      <h3>Керування публікаціями (<span id="manageCount">0</span>)</h3>
+      <div id="manageList"></div>
+    </div>
   </div>
 </section>
 
@@ -117,7 +143,85 @@ const heroGrid = document.getElementById("heroGrid");
 const search = document.getElementById("search");
 const ticker = document.getElementById("ticker");
 
-// Перевірка сесії користувача
+function resetEditorForm() {
+  document.getElementById("newsForm").reset();
+  document.getElementById("editId").value = "";
+  document.getElementById("editorHeading").textContent = "Опублікувати новину";
+  document.getElementById("submitBtn").textContent = "Опублікувати";
+  document.getElementById("cancelEditBtn").style.display = "none";
+}
+
+function startEdit(item) {
+  document.getElementById("editId").value = item.id;
+  document.getElementById("fieldTitle").value = item.title || "";
+  document.getElementById("fieldCategory").value = item.category || "Новини";
+  document.getElementById("fieldImageUrl").value = item.image_url || "";
+  document.getElementById("fieldContent").value = item.content || "";
+  document.getElementById("editorHeading").textContent = "Редагування новини #" + item.id;
+  document.getElementById("submitBtn").textContent = "Зберегти зміни";
+  document.getElementById("cancelEditBtn").style.display = "inline-block";
+  document.getElementById("formStatus").textContent = "";
+  document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
+}
+
+async function deleteArticle(id, title) {
+  if (!confirm(`Видалити новину «${title}»?`)) return;
+  const status = document.getElementById("formStatus");
+  status.textContent = "Видалення...";
+  const { error } = await db.from("news").delete().eq("id", id);
+  if (error) {
+    status.textContent = "Помилка видалення: " + error.message;
+    return;
+  }
+  if (String(document.getElementById("editId").value) === String(id)) {
+    resetEditorForm();
+  }
+  status.textContent = "Новину видалено.";
+  await loadArticles();
+}
+
+function renderManageList() {
+  const box = document.getElementById("manageList");
+  document.getElementById("manageCount").textContent = articles.length;
+  box.innerHTML = "";
+  if (!articles.length) {
+    box.innerHTML = '<p style="color:#687587;font-size:13px">Новин поки немає.</p>';
+    return;
+  }
+  articles.forEach(item => {
+    const row = document.createElement("div");
+    row.className = "manage-item";
+
+    const info = document.createElement("div");
+    info.className = "manage-item-info";
+    const t = document.createElement("div");
+    t.className = "manage-item-title";
+    t.textContent = item.title || "(Без заголовка)";
+    const m = document.createElement("div");
+    m.className = "manage-item-meta";
+    m.textContent = `#${item.id} · ${item.category || "Новини"}`;
+    info.append(t, m);
+
+    const btns = document.createElement("div");
+    btns.className = "manage-item-btns";
+    const editBtn = document.createElement("button");
+    editBtn.type = "button";
+    editBtn.className = "edit-mini";
+    editBtn.textContent = "Редагувати";
+    editBtn.addEventListener("click", () => startEdit(item));
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "danger";
+    delBtn.textContent = "Видалити";
+    delBtn.addEventListener("click", () => deleteArticle(item.id, item.title));
+
+    btns.append(editBtn, delBtn);
+    row.append(info, btns);
+    box.append(row);
+  });
+}
+
 async function syncAuthUI() {
   const { data: { session } } = await db.auth.getSession();
   const loginView = document.getElementById("loginView");
@@ -126,6 +230,7 @@ async function syncAuthUI() {
     loginView.style.display = "none";
     editorView.style.display = "block";
     document.getElementById("userEmail").textContent = session.user.email;
+    renderManageList();
   } else {
     loginView.style.display = "block";
     editorView.style.display = "none";
@@ -152,7 +257,34 @@ document.getElementById("loginForm").addEventListener("submit", async e => {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
   await db.auth.signOut();
+  resetEditorForm();
   await syncAuthUI();
+});
+
+document.getElementById("cancelEditBtn").addEventListener("click", () => {
+  resetEditorForm();
+  document.getElementById("formStatus").textContent = "";
+});
+
+// Завантаження фото в Supabase Storage
+document.getElementById("imageFile").addEventListener("change", async e => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  const status = document.getElementById("formStatus");
+  status.textContent = "Завантаження фото...";
+
+  const ext = file.name.split(".").pop();
+  const filePath = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+  const { error } = await db.storage.from("news-images").upload(filePath, file);
+  if (error) {
+    status.textContent = "Помилка завантаження фото: " + error.message;
+    return;
+  }
+
+  const { data } = db.storage.from("news-images").getPublicUrl(filePath);
+  document.getElementById("fieldImageUrl").value = data.publicUrl;
+  status.textContent = "Фото завантажено! Тепер натисніть «Опублікувати».";
 });
 
 function openArticle(item) {
@@ -237,6 +369,7 @@ function renderHero(list) {
 function render() {
   if (articles[0]?.title) ticker.textContent = articles[0].title;
   renderHero(articles);
+  renderManageList();
 
   const q = search.value.trim().toLocaleLowerCase("uk");
   const filtered = articles.filter(n =>
@@ -306,25 +439,34 @@ document.getElementById("adminToggle").addEventListener("click", async () => {
 document.getElementById("newsForm").addEventListener("submit", async e => {
   e.preventDefault();
   const status = document.getElementById("formStatus");
-  status.textContent = "Публікація...";
+  const editId = document.getElementById("editId").value;
 
-  const f = new FormData(e.target);
   const payload = {
-    title: f.get("title").trim(),
-    category: f.get("category"),
-    image_url: f.get("image_url").trim() || null,
-    content: f.get("content").trim()
+    title: document.getElementById("fieldTitle").value.trim(),
+    category: document.getElementById("fieldCategory").value,
+    image_url: document.getElementById("fieldImageUrl").value.trim() || null,
+    content: document.getElementById("fieldContent").value.trim()
   };
 
-  const { error } = await db.from("news").insert([payload]);
-  if (error) {
-    status.textContent = "Помилка: " + error.message;
-    return;
+  if (editId) {
+    status.textContent = "Збереження змін...";
+    const { error } = await db.from("news").update(payload).eq("id", editId);
+    if (error) {
+      status.textContent = "Помилка збереження: " + error.message;
+      return;
+    }
+    status.textContent = "Зміни збережено!";
+  } else {
+    status.textContent = "Публікація...";
+    const { error } = await db.from("news").insert([payload]);
+    if (error) {
+      status.textContent = "Помилка: " + error.message;
+      return;
+    }
+    status.textContent = "Новину опубліковано!";
   }
 
-  status.textContent = "Опубліковано!";
-  e.target.reset();
-  document.getElementById("adminPanel").classList.remove("open");
+  resetEditorForm();
   await loadArticles();
 });
 
