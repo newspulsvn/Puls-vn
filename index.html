@@ -541,6 +541,8 @@ async function loadArticles() {
 document.getElementById("nav").addEventListener("click", e => {
   const b = e.target.closest("button[data-cat]");
   if (!b) return;
+  document.getElementById("adminPanel")?.classList.remove("open");
+  document.getElementById("suggestPanel")?.classList.remove("open");
   activeCat = b.dataset.cat;
   document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x === b));
   document.getElementById("feedTitle").textContent = activeCat === "Усі" ? "Останні публікації" : activeCat;
