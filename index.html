@@ -21,7 +21,7 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .story-list{display:grid;gap:12px}.story{background:#fff;border-radius:8px;overflow:hidden;display:grid;grid-template-columns:112px 1fr;min-height:112px;border:1px solid var(--line);cursor:pointer}.story img{width:112px;height:100%;min-height:112px;object-fit:cover}.story div{padding:10px}.story h3{font-size:15px;line-height:1.25;margin:0 0 7px}.story small{color:var(--muted)}
 .sidebar{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}.sidehead{background:var(--red);color:#fff;padding:12px 15px;font-weight:800}.rank{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;font-size:14px;font-weight:700;cursor:pointer}.rank:hover{background:#fafbfd}.rank:last-child{border:0}.num{background:#fce7e8;color:var(--red);width:25px;height:25px;border-radius:50%;display:grid;place-items:center;flex:none}
 .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.card{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;transition:transform .15s ease}.card:hover{transform:translateY(-2px)}.card img{width:100%;height:145px;object-fit:cover;display:block}.card-body{padding:12px}.card h3{font-size:16px;line-height:1.25;margin:0 0 8px}.card p{font-size:13px;color:var(--muted);margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.card small{color:var(--muted)}
-.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:22px;padding:10px 14px;width:190px;font-size:14px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.search{border:1px solid var(--line);border-radius:22px;padding:10px 14px;width:210px;font-size:14px}
 .admin-btn,.primary{border:0;background:var(--red);color:#fff;padding:10px 14px;border-radius:6px;font-weight:700;cursor:pointer}
 .suggest-btn{border:1px solid var(--navy);background:#fff;color:var(--navy);padding:10px 13px;border-radius:6px;font-weight:700;cursor:pointer}
 .suggest-btn:hover{background:var(--navy);color:#fff}
@@ -51,7 +51,7 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 <body>
 <div class="top"><div class="wrap"><span>📍 Вінниця та Вінницька область</span><span>Незалежні новини регіону</span></div></div>
 <header class="masthead"><div class="wrap brandrow">
-  <a class="brand" href="#" aria-label="Пульс Вінниччини — головна"><div class="logo">〽</div><h1>Пульс <span>Вінниччини</span></h1></a>
+  <a class="brand" href="#" id="brandHome" aria-label="Пульс Вінниччини — головна"><div class="logo">〽</div><h1>Пульс <span>Вінниччини</span></h1></a>
   <div class="tagline">Новини, які важливі для вас</div>
   <div class="tools">
     <input class="search" id="search" type="search" placeholder="Пошук новин..." aria-label="Пошук новин">
@@ -182,6 +182,16 @@ const feed = document.getElementById("feed");
 const heroGrid = document.getElementById("heroGrid");
 const search = document.getElementById("search");
 const ticker = document.getElementById("ticker");
+
+function goHome() {
+  document.getElementById("adminPanel").classList.remove("open");
+  document.getElementById("suggestPanel").classList.remove("open");
+  activeCat = "Усі";
+  search.value = "";
+  document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x.dataset.cat === "Усі"));
+  document.getElementById("feedTitle").textContent = "Останні публікації";
+  render();
+}
 
 function resetEditorForm() {
   document.getElementById("newsForm").reset();
@@ -482,18 +492,27 @@ function renderHero(list) {
 
 function render() {
   if (publishedArticles[0]?.title) ticker.textContent = publishedArticles[0].title;
-  renderHero(publishedArticles);
   renderModerationLists();
 
   const q = search.value.trim().toLocaleLowerCase("uk");
-  const filtered = publishedArticles.filter(n =>
-    (activeCat === "Усі" || n.category === activeCat) &&
-    `${n.title || ""} ${n.content || ""} ${n.category || ""}`.toLocaleLowerCase("uk").includes(q)
-  );
+  const filtered = publishedArticles.filter(n => {
+    const matchCat = activeCat === "Усі" || n.category === activeCat;
+    const haystack = `${n.title || ""} ${n.content || ""} ${n.category || ""}`.toLocaleLowerCase("uk");
+    const matchQuery = !q || haystack.includes(q);
+    return matchCat && matchQuery;
+  });
+
+  renderHero(filtered);
+
+  const feedTitle = document.getElementById("feedTitle");
+  const baseTitle = activeCat === "Усі" ? "Останні публікації" : activeCat;
+  feedTitle.textContent = q
+    ? `${baseTitle} — пошук «${search.value.trim()}» (${filtered.length})`
+    : baseTitle;
 
   feed.innerHTML = "";
   if (!filtered.length) {
-    feed.innerHTML = '<div class="empty">За вашим запитом новин не знайдено.</div>';
+    feed.innerHTML = `<div class="empty">За запитом «${search.value.trim()}» новин не знайдено.</div>`;
     return;
   }
 
@@ -538,18 +557,35 @@ async function loadArticles() {
   render();
 }
 
+document.getElementById("brandHome").addEventListener("click", e => {
+  e.preventDefault();
+  goHome();
+});
+
 document.getElementById("nav").addEventListener("click", e => {
   const b = e.target.closest("button[data-cat]");
   if (!b) return;
-  document.getElementById("adminPanel")?.classList.remove("open");
-  document.getElementById("suggestPanel")?.classList.remove("open");
+  document.getElementById("adminPanel").classList.remove("open");
+  document.getElementById("suggestPanel").classList.remove("open");
   activeCat = b.dataset.cat;
   document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x === b));
-  document.getElementById("feedTitle").textContent = activeCat === "Усі" ? "Останні публікації" : activeCat;
   render();
 });
 
-search.addEventListener("input", render);
+search.addEventListener("input", () => {
+  if (search.value.trim()) {
+    document.getElementById("adminPanel").classList.remove("open");
+    document.getElementById("suggestPanel").classList.remove("open");
+  }
+  render();
+});
+
+search.addEventListener("keydown", e => {
+  if (e.key === "Escape") {
+    search.value = "";
+    render();
+  }
+});
 
 document.getElementById("suggestToggle").addEventListener("click", () => {
   document.getElementById("adminPanel").classList.remove("open");
