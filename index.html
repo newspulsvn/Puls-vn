@@ -10,7 +10,11 @@
 :root{--navy:#102744;--red:#d71920;--ink:#172334;--muted:#687587;--paper:#f4f6f9;--line:#e4e8ee;--ok:#15803d;--warn:#b45309}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
 a{color:inherit;text-decoration:none}.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
-.top{background:var(--navy);color:#fff;font-size:13px}.top .wrap{display:flex;justify-content:space-between;gap:12px;padding:8px 0;flex-wrap:wrap}
+.top{background:var(--navy);color:#fff;font-size:13px}.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;flex-wrap:wrap}
+.top-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.online-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);padding:2px 9px;border-radius:99px;font-weight:700;font-size:12px}
+.online-badge.hidden-online{display:none}
+.online-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e}
 .masthead{background:#fff;border-bottom:1px solid var(--line)}.brandrow{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}
 .brand{display:flex;align-items:center;gap:14px}.logo{width:62px;height:62px;background:var(--red);color:#fff;border-radius:18px 18px 18px 4px;display:grid;place-items:center;font-size:31px;font-weight:900;transform:rotate(-3deg)}
 .brand h1{font-size:clamp(25px,4vw,43px);line-height:.98;margin:0;font-weight:900;letter-spacing:-1.5px}.brand h1 span{color:var(--red);display:block}.tagline{font-size:17px;color:var(--muted);border-left:3px solid var(--red);padding-left:17px;max-width:220px}
@@ -49,7 +53,13 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 </style>
 </head>
 <body>
-<div class="top"><div class="wrap"><span>📍 Вінниця та Вінницька область</span><span>Незалежні новини регіону</span></div></div>
+<div class="top"><div class="wrap">
+  <div class="top-left">
+    <span>📍 Вінниця та Вінницька область</span>
+    <span class="online-badge hidden-online" id="onlineBadge" title="Активні відвідувачі на сайті"><span class="online-dot"></span><span id="onlineCount">1</span> онлайн</span>
+  </div>
+  <span>Незалежні новини регіону</span>
+</div></div>
 <header class="masthead"><div class="wrap brandrow">
   <a class="brand" href="#" id="brandHome" aria-label="Пульс Вінниччини — головна"><div class="logo">〽</div><h1>Пульс <span>Вінниччини</span></h1></a>
   <div class="tagline">Новини, які важливі для вас</div>
@@ -172,6 +182,29 @@ const SUPABASE_URL = "https://jwjqfgcqfjtecuorjivt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_RuELR1aBupOyiNn1Qm9HaQ_-6e3LoTt";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+const onlineEl = document.getElementById("onlineCount");
+const clientId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+const presenceChannel = db.channel("online-readers", {
+  config: { presence: { key: clientId } }
+});
+
+function updateOnlineCount() {
+  const state = presenceChannel.presenceState();
+  const count = Object.keys(state).length || 1;
+  if (onlineEl) onlineEl.textContent = count;
+}
+
+presenceChannel
+  .on("presence", { event: "sync" }, updateOnlineCount)
+  .on("presence", { event: "join" }, updateOnlineCount)
+  .on("presence", { event: "leave" }, updateOnlineCount)
+  .subscribe(async status => {
+    if (status === "SUBSCRIBED") {
+      await presenceChannel.track({ online_at: new Date().toISOString() });
+      updateOnlineCount();
+    }
+  });
+
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80";
 let publishedArticles = [];
 let pendingArticles = [];
@@ -189,7 +222,6 @@ function goHome() {
   activeCat = "Усі";
   search.value = "";
   document.querySelectorAll("#nav button").forEach(x => x.classList.toggle("active", x.dataset.cat === "Усі"));
-  document.getElementById("feedTitle").textContent = "Останні публікації";
   render();
 }
 
@@ -322,10 +354,17 @@ async function syncAuthUI() {
   isEditor = Boolean(session?.user);
   const loginView = document.getElementById("loginView");
   const editorView = document.getElementById("editorView");
+  const onlineBadge = document.getElementById("onlineBadge");
+
+  if (onlineBadge) {
+    onlineBadge.classList.toggle("hidden-online", !isEditor);
+  }
+
   if (isEditor) {
     loginView.style.display = "none";
     editorView.style.display = "block";
     document.getElementById("userEmail").textContent = session.user.email;
+    updateOnlineCount();
     await loadArticles();
   } else {
     loginView.style.display = "block";
