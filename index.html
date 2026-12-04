@@ -56,6 +56,26 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
 </div></nav>
 <div class="wrap"><div class="breaking"><b>⚡ ТЕРМІНОВО</b><span id="ticker">Пульс Вінниччини — стежте за головними подіями регіону</span></div></div>
 <main class="wrap">
+  <section class="wrap" id="suggestBox" style="display:none;background:#fff;border:1px solid var(--line);padding:18px;border-radius:9px;margin:18px auto">
+  <h2 class="section-title" style="margin-top:0">Запропонувати новину</h2>
+  <form id="suggestForm" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+    <input name="title" placeholder="Заголовок новини" required maxlength="160" style="padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit">
+    <select name="category" style="padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit">
+      <option>Новини</option>
+      <option>Вінниця</option>
+      <option>Райони області</option>
+      <option>Політика</option>
+      <option>Надзвичайні події</option>
+      <option>Суспільство</option>
+      <option>Економіка</option>
+      <option>Культура</option>
+    </select>
+    <input name="image_url" type="url" placeholder="Посилання на фото (необов’язково)" style="grid-column:1/-1;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit">
+    <textarea name="content" placeholder="Опишіть подію або новину..." required style="grid-column:1/-1;min-height:90px;padding:10px;border:1px solid var(--line);border-radius:5px;font:inherit"></textarea>
+    <button type="submit" class="primary" style="justify-self:start">Надіслати на перевірку</button>
+  </form>
+  <p id="suggestMsg" style="margin:10px 0 0;font-size:13px;color:#15803d"></p>
+</section>
 <section class="admin-panel" id="adminPanel">
   <!-- Вхід -->
   <div id="loginView">
