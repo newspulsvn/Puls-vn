@@ -755,6 +755,7 @@ recordArticleView(item);
 document.getElementById("closeModal").focus();
 }
 
+
 // Відкриваємо окрему сторінку новини в новій вкладці через її ID у URL.
 function openArticleInNewTab(item) {
   if (item?.id == null) {
@@ -763,19 +764,30 @@ function openArticleInNewTab(item) {
   }
 
   openArticle(item);
-    const modal = document.getElementById("articleModal");
-modal.scrollTop = 0;
+
+  const modal = document.getElementById("articleModal");
+  modal.scrollTop = 0;
+}
 
 // Якщо сторінку відкрили з адресою #article=ID, показуємо цю новину на весь екран.
 function openArticleFromHash() {
   const match = window.location.hash.match(/^#article=(.+)$/);
   if (!match) return;
+
   let articleId;
-  try { articleId = decodeURIComponent(match[1]); }
-  catch { return; }
-  const item = publishedArticles.find(article => String(article.id) === String(articleId));
+  try {
+    articleId = decodeURIComponent(match[1]);
+  } catch {
+    return;
+  }
+
+  const item = publishedArticles.find(
+    article => String(article.id) === String(articleId)
+  );
+
   if (item) openArticle(item);
 }
+
 
 function renderHero(list) {
   const topFour = list.slice(0, 4);
