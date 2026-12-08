@@ -6,6 +6,8 @@
 <meta name="description" content="Пульс Вінниччини — новини Вінниці та Вінницької області.">
 <title>Пульс Вінниччини — новини регіону</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 <style>
 :root{--navy:#102744;--red:#d71920;--ink:#172334;--muted:#687587;--paper:#f4f6f9;--line:#e4e8ee;--ok:#15803d;--warn:#b45309}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
@@ -46,7 +48,7 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .manage-item-info{min-width:0;flex:1}.manage-item-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.manage-item-meta{font-size:12px;color:var(--muted)}
 .manage-item-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap}
 .empty{background:#fff;padding:25px;border-radius:8px;color:var(--muted);text-align:center;grid-column:1/-1}
-.modal{position:fixed;inset:0;background:rgba(5,17,31,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.modal-box{background:#fff;border-radius:10px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative}.modal-close{position:sticky;top:0;float:right;border:0;background:#f0f2f6;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.modal-box img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:12px 0}.modal-body{white-space:pre-line;color:var(--ink)}
+.modal{position:fixed;inset:0;background:rgba(5,17,31,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.modal-box{background:#fff;border-radius:10px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative}.modal-close{position:sticky;top:0;float:right;border:0;background:#f0f2f6;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.modal-box img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:12px 0}.modal-body{white-space:normal;color:var(--ink);overflow-wrap:anywhere}.modal-body p{margin:0 0 1em}.modal-body img,.modal-body video{max-width:100%;height:auto;border-radius:7px}.modal-body iframe{max-width:100%}.modal-body a{color:#0759b5;text-decoration:underline}.tox-tinymce{grid-column:1/-1;width:100%}
 footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}footer strong{color:#fff}footer p{margin:7px 0;font-size:13px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr}.sidebar{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap{width:min(100% - 22px,1180px)}.brandrow{align-items:flex-start;flex-direction:column}.tagline{display:none}.tools{width:100%}.search{flex:1;min-width:0}.hero-grid{grid-template-columns:1fr}.hero{min-height:330px}.story-list{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card img{height:110px}.card h3{font-size:14px}.breaking{align-items:flex-start;font-size:13px}.panel form{grid-template-columns:1fr}.panel textarea,.form-actions{grid-column:auto}.manage-item{flex-direction:column;align-items:flex-start}}
@@ -140,6 +142,7 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
           <input type="file" id="imageFile" accept="image/*">
         </label>
         <textarea name="content" id="fieldContent" placeholder="Текст новини" required></textarea>
+        <p style="grid-column:1/-1;margin:-5px 0 0;color:#687587;font-size:12px">Форматуйте текст, додавайте посилання на першоджерела, фото, відео та таблиці за допомогою панелі редактора.</p>
         <div class="form-actions">
           <button class="primary" type="submit" id="submitBtn">Опублікувати</button>
           <button type="button" class="secondary" id="cancelEditBtn" style="display:none">Скасувати редагування</button>
@@ -227,6 +230,7 @@ function goHome() {
 
 function resetEditorForm() {
   document.getElementById("newsForm").reset();
+  if (window.tinymce?.get("fieldContent")) tinymce.get("fieldContent").setContent("");
   document.getElementById("editId").value = "";
   document.getElementById("editStatus").value = "published";
   document.getElementById("editorHeading").textContent = "Опублікувати новину";
@@ -240,7 +244,8 @@ function startEdit(item) {
   document.getElementById("fieldTitle").value = item.title || "";
   document.getElementById("fieldCategory").value = item.category || "Новини";
   document.getElementById("fieldImageUrl").value = item.image_url || "";
-  document.getElementById("fieldContent").value = item.content || "";
+  if (window.tinymce?.get("fieldContent")) tinymce.get("fieldContent").setContent(item.content || "");
+  else document.getElementById("fieldContent").value = item.content || "";
   document.getElementById("editorHeading").textContent =
     item.status === "pending"
       ? `Перевірка пропозиції #${item.id}`
@@ -450,10 +455,23 @@ document.getElementById("imageFile").addEventListener("change", async e => {
   status.textContent = "Фото завантажено! Тепер натисніть кнопку публікації.";
 });
 
+function sanitizeArticleHtml(html) {
+  // Дозволяємо форматування, посилання, зображення та відео, але прибираємо небезпечний HTML/скрипти.
+  return window.DOMPurify
+    ? DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, ADD_TAGS: ["iframe"], ADD_ATTR: ["allow", "allowfullscreen", "frameborder", "scrolling", "referrerpolicy"] })
+    : String(html).replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function articlePlainText(html) {
+  const box = document.createElement("div");
+  box.innerHTML = sanitizeArticleHtml(html || "");
+  return (box.textContent || "").replace(/\s+/g, " ").trim();
+}
+
 function openArticle(item) {
   document.getElementById("modalCat").textContent = item.category || "Новини";
   document.getElementById("modalTitle").textContent = item.title || "";
-  document.getElementById("modalContent").textContent = item.content || "";
+  document.getElementById("modalContent").innerHTML = sanitizeArticleHtml(item.content || "");
   const img = document.getElementById("modalImg");
   if (item.image_url) {
     img.src = item.image_url;
@@ -536,7 +554,7 @@ function render() {
   const q = search.value.trim().toLocaleLowerCase("uk");
   const filtered = publishedArticles.filter(n => {
     const matchCat = activeCat === "Усі" || n.category === activeCat;
-    const haystack = `${n.title || ""} ${n.content || ""} ${n.category || ""}`.toLocaleLowerCase("uk");
+    const haystack = `${n.title || ""} ${articlePlainText(n.content || "")} ${n.category || ""}`.toLocaleLowerCase("uk");
     const matchQuery = !q || haystack.includes(q);
     return matchCat && matchQuery;
   });
@@ -570,7 +588,7 @@ function render() {
     const h = document.createElement("h3");
     h.textContent = n.title || "";
     const p = document.createElement("p");
-    p.textContent = n.content || "";
+    p.textContent = articlePlainText(n.content || "");
     body.append(tag, h, p);
     card.append(img, body);
     card.addEventListener("click", () => openArticle(n));
@@ -647,7 +665,7 @@ document.getElementById("newsForm").addEventListener("submit", async e => {
     title: document.getElementById("fieldTitle").value.trim(),
     category: document.getElementById("fieldCategory").value,
     image_url: document.getElementById("fieldImageUrl").value.trim() || null,
-    content: document.getElementById("fieldContent").value.trim(),
+    content: sanitizeArticleHtml(window.tinymce?.get("fieldContent") ? tinymce.get("fieldContent").getContent() : document.getElementById("fieldContent").value).trim(),
     status: currentStatus === "pending" ? "published" : currentStatus
   };
 
@@ -682,6 +700,37 @@ document.getElementById("articleModal").addEventListener("click", e => {
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Візуальний редактор новин, схожий на Word.
+// Контент зберігається у наявному полі news.content у форматі HTML.
+tinymce.init({
+  selector: "#fieldContent",
+  license_key: "gpl",
+  height: 420,
+  menubar: "edit view insert format table",
+  plugins: "autolink lists link image media table code help wordcount",
+  toolbar: "undo redo | blocks | fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | link unlink | image media table blockquote | removeformat | code",
+  toolbar_mode: "sliding",
+  branding: false,
+  promotion: false,
+  link_default_target: "_blank",
+  link_assume_external_targets: true,
+  link_context_toolbar: true,
+  image_caption: true,
+  image_title: true,
+  automatic_uploads: false,
+  media_live_embeds: true,
+  convert_urls: false,
+  content_style: "body{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6} img,video{max-width:100%;height:auto}",
+  language: "uk",
+  setup: editor => {
+    editor.on("change input undo redo", () => editor.save());
+  }
+}).then(() => {
+  const editor = tinymce.get("fieldContent");
+  if (editor) editor.setContent(document.getElementById("fieldContent").value || "");
+}).catch(error => console.error("Не вдалося завантажити редактор:", error));
+
 syncAuthUI();
 loadArticles();
 </script>
