@@ -8,6 +8,14 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/tinymce@7/tinymce.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+  .article-views {
+  width: min(100%, 1000px);
+  margin: -12px auto 20px;
+  text-align: center;
+  color: #687587;
+  font-size: 14px;
+  font-weight: 600;
+}
 <style>
 :root{--navy:#102744;--red:#d71920;--ink:#172334;--muted:#687587;--paper:#f4f6f9;--line:#e4e8ee;--ok:#15803d;--warn:#b45309}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.5}
@@ -287,7 +295,10 @@ placeholder="Текст новини"></textarea>
     <button class="modal-close" id="closeModal" aria-label="Закрити">&times;</button>
     <span class="tag" id="modalCat"></span>
     <h2 id="modalTitle"></h2>
-    <img id="modalImg" alt="" style="display:none">
+<div id="modalViews" class="article-views">
+  <span>👁</span> 0 переглядів
+</div>
+<img id="modalImg" alt="" style="display:none">
     <div class="modal-body" id="modalContent"></div>
   </div>
 </div>
