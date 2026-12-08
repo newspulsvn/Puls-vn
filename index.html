@@ -747,6 +747,7 @@ function openArticle(item) {
     img.style.display = "none";
   }
 document.getElementById("articleModal").classList.add("open");
+document.getElementById("articleModal").scrollTop = 0;
 document.body.classList.add("article-open");
 
 recordArticleView(item);
@@ -762,7 +763,8 @@ function openArticleInNewTab(item) {
   }
 
   openArticle(item);
-}
+    const modal = document.getElementById("articleModal");
+modal.scrollTop = 0;
 
 // Якщо сторінку відкрили з адресою #article=ID, показуємо цю новину на весь екран.
 function openArticleFromHash() {
