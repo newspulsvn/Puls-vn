@@ -658,9 +658,8 @@ function openArticleInNewTab(item) {
     console.error("Не вдалося відкрити новину: у запису немає ID.");
     return;
   }
-  const url = new URL(window.location.href);
-  url.hash = `article=${encodeURIComponent(item.id)}`;
-  window.open(url.toString(), "_blank", "noopener,noreferrer");
+
+  openArticle(item);
 }
 
 // Якщо сторінку відкрили з адресою #article=ID, показуємо цю новину на весь екран.
