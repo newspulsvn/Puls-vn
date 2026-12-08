@@ -56,7 +56,43 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .modal-close:hover{background:#d71920}
 #modalCat,#modalTitle,#modalImg,.modal-body{display:block;width:min(100%,1000px);margin-left:auto;margin-right:auto}
 #modalTitle{font-size:clamp(28px,4.2vw,52px);line-height:1.12;margin-top:8px!important;margin-bottom:22px!important}
-#modalTitle{text-align:var(--article-title-align,center);transform:translate(var(--article-title-x,0px),var(--article-title-y,0px));font-size:var(--article-title-size,clamp(28px,4.2vw,52px))}
+#modalTitle {
+  text-align: var(--article-title-align, center);
+  transform: translate(
+    var(--article-title-x, 0px),
+    var(--article-title-y, 0px)
+  );
+  font-size: clamp(25px, var(--article-title-size, 52px), 52px);
+  line-height: 1.15;
+  width: 100%;
+  max-width: 1000px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+@media (max-width: 600px) {
+  .modal-box {
+    padding: 76px 16px 25px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #modalTitle {
+    font-size: clamp(24px, 7vw, 34px);
+    line-height: 1.2;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 8px 0 18px !important;
+    overflow-wrap: anywhere;
+  }
+
+  #modalCat,
+  #modalImg,
+  .modal-body {
+    max-width: 100%;
+  }
+}
 .layout-settings{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:14px;margin:8px 0;background:#fafbfd}
 .layout-settings h3{margin:0 0 10px;font-size:15px}
 .layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
