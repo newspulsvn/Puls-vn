@@ -693,7 +693,42 @@ function articlePlainText(html) {
   box.innerHTML = sanitizeArticleHtml(html || "");
   return (box.textContent || "").replace(/\s+/g, " ").trim();
 }
+/*лічильник переглядів*/
+  function recordArticleView(item) {
+  const viewsElement = document.getElementById("modalViews");
+  const articleId = String(item.id);
 
+  // Спочатку показуємо збережене значення
+  const currentViews = Number(item.views) || 0;
+  viewsElement.textContent =
+    `👁 ${currentViews.toLocaleString("uk-UA")} переглядів`;
+
+  // Запам'ятовуємо, яка саме новина зараз відкрита
+  document.getElementById("articleModal").dataset.articleId = articleId;
+
+  // Збільшуємо лічильник у Supabase
+  db.rpc("increment_news_views", {
+    p_news_id: item.id
+  }).then(({ data, error }) => {
+    if (error) {
+      console.error("Помилка підрахунку переглядів:", error.message);
+      return;
+    }
+
+    if (data === null || data === undefined) return;
+
+    item.views = Number(data);
+
+    // Не оновлюємо лічильник іншої новини,
+    // якщо користувач уже відкрив її
+    if (
+      document.getElementById("articleModal").dataset.articleId === articleId
+    ) {
+      viewsElement.textContent =
+        `👁 ${Number(data).toLocaleString("uk-UA")} переглядів`;
+    }
+  });
+}
 function openArticle(item) {
   document.getElementById("modalCat").textContent = item.category || "Новини";
   document.getElementById("modalTitle").textContent = item.title || "";
