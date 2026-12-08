@@ -57,7 +57,18 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 #modalCat,#modalTitle,#modalImg,.modal-body{display:block;width:min(100%,1000px);margin-left:auto;margin-right:auto}
 #modalTitle{font-size:clamp(28px,4.2vw,52px);line-height:1.12;margin-top:8px!important;margin-bottom:22px!important}
 #modalTitle {
-  text-align: var(--article-title-align, center);
+  text-align: center !important;
+  transform: translate(
+    var(--article-title-x, 0px),
+    var(--article-title-y, 0px)
+  );
+  font-size: clamp(25px, var(--article-title-size, 52px), 52px);
+  line-height: 1.15;
+  width: 100%;
+  max-width: 1000px;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
   transform: translate(
     var(--article-title-x, 0px),
     var(--article-title-y, 0px)
