@@ -746,13 +746,29 @@ function openArticle(item) {
   } else {
     img.style.display = "none";
   }
-document.getElementById("articleModal").classList.add("open");
-document.getElementById("articleModal").scrollTop = 0;
+
+const modal = document.getElementById("articleModal");
+
+modal.classList.add("open");
 document.body.classList.add("article-open");
 
 recordArticleView(item);
 
-document.getElementById("closeModal").focus();
+// Фокусуємо кнопку закриття без прокручування сторінки
+document.getElementById("closeModal").focus({ preventScroll: true });
+
+// Скидаємо прокручування після відкриття модального вікна
+requestAnimationFrame(() => {
+  modal.scrollTop = 0;
+
+  // Скидаємо прокручування всіх внутрішніх блоків
+  modal.querySelectorAll("*").forEach(element => {
+    element.scrollTop = 0;
+  });
+
+  window.scrollTo(0, 0);
+});
+
 }
 
 
