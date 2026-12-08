@@ -56,6 +56,16 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .modal-close:hover{background:#d71920}
 #modalCat,#modalTitle,#modalImg,.modal-body{display:block;width:min(100%,1000px);margin-left:auto;margin-right:auto}
 #modalTitle{font-size:clamp(28px,4.2vw,52px);line-height:1.12;margin-top:8px!important;margin-bottom:22px!important}
+#modalTitle{text-align:var(--article-title-align,center);transform:translate(var(--article-title-x,0px),var(--article-title-y,0px));font-size:var(--article-title-size,clamp(28px,4.2vw,52px))}
+.layout-settings{grid-column:1/-1;border:1px solid var(--line);border-radius:8px;padding:14px;margin:8px 0;background:#fafbfd}
+.layout-settings h3{margin:0 0 10px;font-size:15px}
+.layout-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.layout-control{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:700}
+.layout-control input[type=range],.layout-control select{width:100%}
+.layout-preview{grid-column:1/-1;background:#fff;border:1px dashed #cbd5e1;border-radius:6px;padding:14px;min-height:76px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.layout-preview strong{display:block;width:100%;font-size:20px;line-height:1.2}
+.layout-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+@media(max-width:600px){.layout-grid{grid-template-columns:1fr}.layout-settings{padding:10px}}
 .modal-box>img{width:min(100%,1000px);max-height:65vh;object-fit:contain;border-radius:8px;margin:18px auto 28px;display:block}
 .modal-body{font-size:clamp(17px,1.5vw,20px);line-height:1.8;padding-bottom:40px}
 .modal-body p{margin:0 0 1.2em}
@@ -137,6 +147,26 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
         </div>
       </div>
 
+      <section class="layout-settings" aria-label="Глобальні налаштування заголовків">
+        <h3>Глобальне оформлення заголовків новин</h3>
+        <div class="layout-grid">
+          <label class="layout-control">Вирівнювання
+            <select id="globalTitleAlign"><option value="left">Ліворуч</option><option value="center" selected>По центру</option><option value="right">Праворуч</option></select>
+          </label>
+          <label class="layout-control">Розмір шрифту
+            <input id="globalTitleSize" type="range" min="24" max="64" value="52"><span id="globalTitleSizeValue">52 px</span>
+          </label>
+          <label class="layout-control">Зміщення по горизонталі: <span id="globalTitleXValue">0 px</span>
+            <input id="globalTitleX" type="range" min="-300" max="300" step="5" value="0">
+          </label>
+          <label class="layout-control">Зміщення по вертикалі: <span id="globalTitleYValue">0 px</span>
+            <input id="globalTitleY" type="range" min="-200" max="200" step="5" value="0">
+          </label>
+          <div class="layout-preview"><strong id="globalTitlePreview">Приклад заголовка новини</strong></div>
+          <div class="layout-actions"><button type="button" class="primary" id="saveGlobalLayout">Зберегти глобальні налаштування</button><button type="button" class="secondary" id="resetGlobalLayout">Скинути</button><span id="globalLayoutStatus" style="font-size:12px;color:#687587"></span></div>
+        </div>
+      </section>
+
       <form id="newsForm">
         <input type="hidden" name="edit_id" id="editId">
         <input type="hidden" name="edit_status" id="editStatus" value="published">
@@ -158,6 +188,25 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
         </label>
         <textarea name="content" id="fieldContent" placeholder="Текст новини" required></textarea>
         <p style="grid-column:1/-1;margin:-5px 0 0;color:#687587;font-size:12px">Щоб додати першоджерело: виділіть слово або фразу (наприклад, «повідомила»), натисніть «Джерело» на панелі редактора та вставте адресу сайту. Посилання відкриватиметься в новій вкладці.</p>
+        <section class="layout-settings" aria-label="Індивідуальне оформлення заголовка">
+          <h3>Оформлення заголовка цієї новини</h3>
+          <div class="layout-grid">
+            <label class="layout-control">Вирівнювання
+              <select id="articleTitleAlign"><option value="global">Як на сайті (глобально)</option><option value="left">Ліворуч</option><option value="center">По центру</option><option value="right">Праворуч</option></select>
+            </label>
+            <label class="layout-control">Розмір шрифту
+              <input id="articleTitleSize" type="range" min="24" max="64" value="52"><span id="articleTitleSizeValue">52 px</span>
+            </label>
+            <label class="layout-control">Зміщення по горизонталі: <span id="articleTitleXValue">0 px</span>
+              <input id="articleTitleX" type="range" min="-300" max="300" step="5" value="0">
+            </label>
+            <label class="layout-control">Зміщення по вертикалі: <span id="articleTitleYValue">0 px</span>
+              <input id="articleTitleY" type="range" min="-200" max="200" step="5" value="0">
+            </label>
+            <div class="layout-preview"><strong id="articleTitlePreview">Приклад заголовка новини</strong></div>
+            <div class="layout-actions"><button type="button" class="secondary" id="resetArticleLayout">Використати глобальні налаштування</button><span id="articleLayoutStatus" style="font-size:12px;color:#687587">Індивідуальні налаштування збережуться разом із новиною.</span></div>
+          </div>
+        </section>
         <div class="form-actions">
           <button class="primary" type="submit" id="submitBtn">Опублікувати</button>
           <button type="button" class="secondary" id="cancelEditBtn" style="display:none">Скасувати редагування</button>
@@ -228,6 +277,60 @@ let publishedArticles = [];
 let pendingArticles = [];
 let isEditor = false;
 let activeCat = "Усі";
+let globalTitleLayout = { align: "center", x: 0, y: 0, size: 52 };
+let articleTitleLayout = { align: "global", x: 0, y: 0, size: 52 };
+let displaySettings = {};
+
+const DEFAULT_TITLE_LAYOUT = { align: "center", x: 0, y: 0, size: 52 };
+function normalizeLayout(value, allowGlobal = false) {
+  const v = value && typeof value === "object" ? value : {};
+  const allowed = allowGlobal ? ["global", "left", "center", "right"] : ["left", "center", "right"];
+  return {
+    align: allowed.includes(v.align) ? v.align : (allowGlobal ? "global" : DEFAULT_TITLE_LAYOUT.align),
+    x: Number.isFinite(Number(v.x)) ? Math.max(-300, Math.min(300, Number(v.x))) : 0,
+    y: Number.isFinite(Number(v.y)) ? Math.max(-200, Math.min(200, Number(v.y))) : 0,
+    size: Number.isFinite(Number(v.size)) ? Math.max(24, Math.min(64, Number(v.size))) : 52
+  };
+}
+function layoutForArticle(id) {
+  const own = id != null ? displaySettings[`article:${id}`] : null;
+  return own ? normalizeLayout(own, true) : { ...globalTitleLayout };
+}
+function applyTitleLayout(layout) {
+  const value = normalizeLayout(layout);
+  const title = document.getElementById("modalTitle");
+  title.style.setProperty("--article-title-align", value.align);
+  title.style.setProperty("--article-title-x", `${value.x}px`);
+  title.style.setProperty("--article-title-y", `${value.y}px`);
+  title.style.setProperty("--article-title-size", `${value.size}px`);
+}
+function readLayoutControls(prefix, allowGlobal = false) {
+  const align = document.getElementById(`${prefix}TitleAlign`).value;
+  return normalizeLayout({ align, x: Number(document.getElementById(`${prefix}TitleX`).value), y: Number(document.getElementById(`${prefix}TitleY`).value), size: Number(document.getElementById(`${prefix}TitleSize`).value) }, allowGlobal);
+}
+function paintLayoutPreview(prefix, allowGlobal = false) {
+  const value = readLayoutControls(prefix, allowGlobal);
+  document.getElementById(`${prefix}TitleXValue`).textContent = `${value.x} px`;
+  document.getElementById(`${prefix}TitleYValue`).textContent = `${value.y} px`;
+  document.getElementById(`${prefix}TitleSizeValue`).textContent = `${value.size} px`;
+  const preview = document.getElementById(`${prefix}TitlePreview`);
+  preview.style.textAlign = value.align === "global" ? globalTitleLayout.align : value.align;
+  preview.style.transform = `translate(${value.x}px, ${value.y}px)`;
+  preview.style.fontSize = `${Math.min(value.size, 32)}px`;
+}
+function setLayoutControls(prefix, value, allowGlobal = false) {
+  const v = normalizeLayout(value, allowGlobal);
+  document.getElementById(`${prefix}TitleAlign`).value = v.align;
+  document.getElementById(`${prefix}TitleX`).value = v.x;
+  document.getElementById(`${prefix}TitleY`).value = v.y;
+  document.getElementById(`${prefix}TitleSize`).value = v.size;
+  paintLayoutPreview(prefix, allowGlobal);
+}
+async function saveDisplaySetting(id, settings) {
+  const { error } = await db.from("site_display_settings").upsert({ id, settings }, { onConflict: "id" });
+  if (error) throw error;
+  displaySettings[id] = settings;
+}
 
 const feed = document.getElementById("feed");
 const heroGrid = document.getElementById("heroGrid");
@@ -251,10 +354,14 @@ function resetEditorForm() {
   document.getElementById("editorHeading").textContent = "Опублікувати новину";
   document.getElementById("submitBtn").textContent = "Опублікувати";
   document.getElementById("cancelEditBtn").style.display = "none";
+  articleTitleLayout = { align: "global", x: 0, y: 0, size: globalTitleLayout.size };
+  setLayoutControls("article", articleTitleLayout, true);
 }
 
 function startEdit(item) {
   document.getElementById("editId").value = item.id;
+  articleTitleLayout = displaySettings[`article:${item.id}`] ? normalizeLayout(displaySettings[`article:${item.id}`], true) : { align: "global", x: 0, y: 0, size: globalTitleLayout.size };
+  setLayoutControls("article", articleTitleLayout, true);
   document.getElementById("editStatus").value = item.status || "published";
   document.getElementById("fieldTitle").value = item.title || "";
   document.getElementById("fieldCategory").value = item.category || "Новини";
@@ -486,6 +593,10 @@ function articlePlainText(html) {
 function openArticle(item) {
   document.getElementById("modalCat").textContent = item.category || "Новини";
   document.getElementById("modalTitle").textContent = item.title || "";
+  const savedLayout = displaySettings[`article:${item.id}`];
+  const chosenLayout = savedLayout ? normalizeLayout(savedLayout, true) : { ...globalTitleLayout };
+  if (chosenLayout.align === "global") chosenLayout.align = globalTitleLayout.align;
+  applyTitleLayout(chosenLayout);
   document.getElementById("modalContent").innerHTML = sanitizeArticleHtml(item.content || "");
   const img = document.getElementById("modalImg");
   if (item.image_url) {
@@ -648,6 +759,18 @@ async function loadArticles() {
   }
 
   const all = data || [];
+  const { data: savedSettings, error: settingsError } = await db.from("site_display_settings").select("id, settings");
+  if (!settingsError) {
+    displaySettings = Object.fromEntries((savedSettings || []).map(row => [row.id, row.settings]));
+    globalTitleLayout = normalizeLayout(displaySettings.global || DEFAULT_TITLE_LAYOUT);
+    setLayoutControls("global", globalTitleLayout);
+    if (!document.getElementById("editId").value) {
+      articleTitleLayout = { align: "global", x: 0, y: 0, size: globalTitleLayout.size };
+      setLayoutControls("article", articleTitleLayout, true);
+    }
+  } else {
+    console.warn("Не вдалося завантажити налаштування оформлення:", settingsError.message);
+  }
   publishedArticles = all.filter(n => n.status === "published");
   pendingArticles = all.filter(n => n.status === "pending");
   render();
@@ -700,6 +823,7 @@ document.getElementById("newsForm").addEventListener("submit", async e => {
   const status = document.getElementById("formStatus");
   const editId = document.getElementById("editId").value;
   const currentStatus = document.getElementById("editStatus").value;
+  const chosenArticleLayout = readLayoutControls("article", true);
 
   const payload = {
     title: document.getElementById("fieldTitle").value.trim(),
@@ -716,15 +840,19 @@ document.getElementById("newsForm").addEventListener("submit", async e => {
       status.textContent = "Помилка збереження: " + error.message;
       return;
     }
+    try { await saveDisplaySetting(`article:${editId}`, chosenArticleLayout); }
+    catch (e) { status.textContent = "Новину збережено, але не вдалося зберегти її оформлення: " + e.message; return; }
     status.textContent = currentStatus === "pending" ? "Новину схвалено та опубліковано!" : "Зміни збережено!";
   } else {
     status.textContent = "Публікація...";
     payload.status = "published";
-    const { error } = await db.from("news").insert([payload]);
+    const { data: inserted, error } = await db.from("news").insert([payload]).select("id").single();
     if (error) {
       status.textContent = "Помилка: " + error.message;
       return;
     }
+    try { await saveDisplaySetting(`article:${inserted.id}`, chosenArticleLayout); }
+    catch (e) { status.textContent = "Новину опубліковано, але не вдалося зберегти її оформлення: " + e.message; return; }
     status.textContent = "Новину опубліковано!";
   }
 
@@ -748,6 +876,32 @@ document.addEventListener("keydown", e => {
   if (e.key === "Escape" && document.getElementById("articleModal").classList.contains("open")) {
     closeArticleModal();
   }
+});
+
+// Керування глобальним та індивідуальним розташуванням заголовків.
+["globalTitleAlign", "globalTitleX", "globalTitleY", "globalTitleSize"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => paintLayoutPreview("global"));
+});
+["articleTitleAlign", "articleTitleX", "articleTitleY", "articleTitleSize"].forEach(id => {
+  document.getElementById(id).addEventListener("input", () => paintLayoutPreview("article", true));
+});
+document.getElementById("saveGlobalLayout").addEventListener("click", async () => {
+  const status = document.getElementById("globalLayoutStatus");
+  status.textContent = "Збереження...";
+  const value = readLayoutControls("global");
+  try {
+    await saveDisplaySetting("global", value);
+    globalTitleLayout = value;
+    status.textContent = "Глобальні налаштування збережено.";
+  } catch (e) { status.textContent = "Помилка збереження: " + e.message; }
+});
+document.getElementById("resetGlobalLayout").addEventListener("click", () => {
+  setLayoutControls("global", DEFAULT_TITLE_LAYOUT);
+  document.getElementById("globalLayoutStatus").textContent = "Натисніть «Зберегти», щоб застосувати стандартні значення.";
+});
+document.getElementById("resetArticleLayout").addEventListener("click", () => {
+  articleTitleLayout = { align: "global", x: 0, y: 0, size: globalTitleLayout.size };
+  setLayoutControls("article", articleTitleLayout, true);
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -817,6 +971,8 @@ tinymce.init({
   if (editor) editor.setContent(document.getElementById("fieldContent").value || "");
 }).catch(error => console.error("Не вдалося завантажити редактор:", error));
 
+setLayoutControls("global", globalTitleLayout);
+setLayoutControls("article", articleTitleLayout, true);
 syncAuthUI();
 loadArticles();
 </script>
