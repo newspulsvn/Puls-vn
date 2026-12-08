@@ -501,6 +501,28 @@ function openArticle(item) {
   document.getElementById("closeModal").focus();
 }
 
+// Відкриваємо окрему сторінку новини в новій вкладці через її ID у URL.
+function openArticleInNewTab(item) {
+  if (item?.id == null) {
+    console.error("Не вдалося відкрити новину: у запису немає ID.");
+    return;
+  }
+  const url = new URL(window.location.href);
+  url.hash = `article=${encodeURIComponent(item.id)}`;
+  window.open(url.toString(), "_blank", "noopener,noreferrer");
+}
+
+// Якщо сторінку відкрили з адресою #article=ID, показуємо цю новину на весь екран.
+function openArticleFromHash() {
+  const match = window.location.hash.match(/^#article=(.+)$/);
+  if (!match) return;
+  let articleId;
+  try { articleId = decodeURIComponent(match[1]); }
+  catch { return; }
+  const item = publishedArticles.find(article => String(article.id) === String(articleId));
+  if (item) openArticle(item);
+}
+
 function renderHero(list) {
   const topFour = list.slice(0, 4);
   const rankFour = list.slice(0, 4);
@@ -523,7 +545,7 @@ function renderHero(list) {
   heroContent.innerHTML = `<span class="tag">${main.category || "Новини"}</span><h2></h2><div class="meta">Пульс Вінниччини</div>`;
   heroContent.querySelector("h2").textContent = main.title || "";
   heroEl.append(heroImg, heroContent);
-  heroEl.addEventListener("click", () => openArticle(main));
+  heroEl.addEventListener("click", () => openArticleInNewTab(main));
 
   const storyList = document.createElement("div");
   storyList.className = "story-list";
@@ -541,7 +563,7 @@ function renderHero(list) {
     small.textContent = st.category || "Новини";
     div.append(h3, small);
     el.append(img, div);
-    el.addEventListener("click", () => openArticle(st));
+    el.addEventListener("click", () => openArticleInNewTab(st));
     storyList.append(el);
   });
 
@@ -557,7 +579,7 @@ function renderHero(list) {
     const txt = document.createElement("span");
     txt.textContent = r.title || "";
     row.append(num, txt);
-    row.addEventListener("click", () => openArticle(r));
+    row.addEventListener("click", () => openArticleInNewTab(r));
     aside.append(row);
   });
 
@@ -608,7 +630,7 @@ function render() {
     p.textContent = articlePlainText(n.content || "");
     body.append(tag, h, p);
     card.append(img, body);
-    card.addEventListener("click", () => openArticle(n));
+    card.addEventListener("click", () => openArticleInNewTab(n));
     feed.append(card);
   });
 }
@@ -629,6 +651,7 @@ async function loadArticles() {
   publishedArticles = all.filter(n => n.status === "published");
   pendingArticles = all.filter(n => n.status === "pending");
   render();
+  openArticleFromHash();
 }
 
 document.getElementById("brandHome").addEventListener("click", e => {
@@ -712,6 +735,9 @@ document.getElementById("newsForm").addEventListener("submit", async e => {
 function closeArticleModal() {
   document.getElementById("articleModal").classList.remove("open");
   document.body.classList.remove("article-open");
+  if (window.location.hash.startsWith("#article=")) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
 }
 
 document.getElementById("closeModal").addEventListener("click", closeArticleModal);
