@@ -286,16 +286,51 @@ const SUPABASE_URL = "https://jwjqfgcqfjtecuorjivt.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_RuELR1aBupOyiNn1Qm9HaQ_-6e3LoTt";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+
 const onlineEl = document.getElementById("onlineCount");
-const clientId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+// Один постійний ID для браузера на цьому сайті.
+// Усі вкладки одного браузера використовують спільний ID.
+function getVisitorId() {
+  const storageKey = "pulse_vinnytsia_visitor_id";
+
+  try {
+    let id = localStorage.getItem(storageKey);
+
+    if (!id) {
+      id = crypto.randomUUID
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+
+      localStorage.setItem(storageKey, id);
+    }
+
+    return id;
+  } catch (error) {
+    // Резервний варіант, якщо localStorage недоступний.
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+  }
+}
+
+const clientId = getVisitorId();
+
 const presenceChannel = db.channel("online-readers", {
-  config: { presence: { key: clientId } }
+  config: {
+    presence: {
+      key: clientId
+    }
+  }
 });
 
 function updateOnlineCount() {
   const state = presenceChannel.presenceState();
-  const count = Object.keys(state).length || 1;
-  if (onlineEl) onlineEl.textContent = count;
+
+  // Рахуємо унікальні браузери, а не відкриті вкладки.
+  const count = Object.keys(state).length;
+
+  if (onlineEl) {
+    onlineEl.textContent = count;
+  }
 }
 
 presenceChannel
@@ -304,9 +339,15 @@ presenceChannel
   .on("presence", { event: "leave" }, updateOnlineCount)
   .subscribe(async status => {
     if (status === "SUBSCRIBED") {
-      await presenceChannel.track({ online_at: new Date().toISOString() });
+      await presenceChannel.track({
+        visitor_id: clientId,
+        online_at: new Date().toISOString()
+      });
+
       updateOnlineCount();
     }
+  });
+
   });
 
 const FALLBACK_IMG = "https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=800&q=80";
