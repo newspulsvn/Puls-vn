@@ -746,9 +746,12 @@ function openArticle(item) {
   } else {
     img.style.display = "none";
   }
-  document.getElementById("articleModal").classList.add("open");
-  document.body.classList.add("article-open");
-  document.getElementById("closeModal").focus();
+document.getElementById("articleModal").classList.add("open");
+document.body.classList.add("article-open");
+
+recordArticleView(item);
+
+document.getElementById("closeModal").focus();
 }
 
 // Відкриваємо окрему сторінку новини в новій вкладці через її ID у URL.
