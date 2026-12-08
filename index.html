@@ -48,7 +48,22 @@ main{padding-bottom:40px}.section-title{font-size:22px;margin:24px 0 13px;displa
 .manage-item-info{min-width:0;flex:1}.manage-item-title{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.manage-item-meta{font-size:12px;color:var(--muted)}
 .manage-item-btns{display:flex;gap:6px;flex:none;flex-wrap:wrap}
 .empty{background:#fff;padding:25px;border-radius:8px;color:var(--muted);text-align:center;grid-column:1/-1}
-.modal{position:fixed;inset:0;background:rgba(5,17,31,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal.open{display:flex}.modal-box{background:#fff;border-radius:10px;max-width:680px;width:100%;max-height:88vh;overflow:auto;padding:24px;position:relative}.modal-close{position:sticky;top:0;float:right;border:0;background:#f0f2f6;color:var(--ink);width:34px;height:34px;border-radius:50%;font-size:20px;cursor:pointer}.modal-box img{width:100%;max-height:320px;object-fit:cover;border-radius:8px;margin:12px 0}.modal-body{white-space:normal;color:var(--ink);overflow-wrap:anywhere}.modal-body p{margin:0 0 1em}.modal-body img,.modal-body video{max-width:100%;height:auto;border-radius:7px}.modal-body iframe{max-width:100%}.modal-body a{color:#0759b5;text-decoration:underline}.tox-tinymce{grid-column:1/-1;width:100%}
+/* Повноекранне відображення новини */
+.modal{position:fixed;inset:0;background:#fff;display:none;align-items:stretch;justify-content:stretch;padding:0;z-index:1000}
+.modal.open{display:flex}
+.modal-box{background:#fff;border-radius:0;width:100%;max-width:none;height:100%;max-height:100%;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,4vw,48px);padding-top:76px;position:relative;scroll-behavior:smooth}
+.modal-close{position:fixed;top:14px;right:18px;z-index:1002;border:0;background:#102744;color:#fff;width:44px;height:44px;border-radius:50%;font-size:27px;line-height:1;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.modal-close:hover{background:#d71920}
+#modalCat,#modalTitle,#modalImg,.modal-body{display:block;width:min(100%,1000px);margin-left:auto;margin-right:auto}
+#modalTitle{font-size:clamp(28px,4.2vw,52px);line-height:1.12;margin-top:8px!important;margin-bottom:22px!important}
+.modal-box>img{width:min(100%,1000px);max-height:65vh;object-fit:contain;border-radius:8px;margin:18px auto 28px;display:block}
+.modal-body{font-size:clamp(17px,1.5vw,20px);line-height:1.8;padding-bottom:40px}
+.modal-body p{margin:0 0 1.2em}
+.modal-body img,.modal-body video{max-width:100%;height:auto;border-radius:7px}
+.modal-body iframe{width:min(100%,900px);aspect-ratio:16/9;height:auto;display:block;margin:20px auto}
+.modal-body a{color:#0759b5;text-decoration:underline}
+body.article-open{overflow:hidden}
+.tox-tinymce{grid-column:1/-1;width:100%}
 footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}footer strong{color:#fff}footer p{margin:7px 0;font-size:13px}
 @media(max-width:900px){.hero-grid{grid-template-columns:1.2fr 1fr}.sidebar{grid-column:1/-1}.cards{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){.wrap{width:min(100% - 22px,1180px)}.brandrow{align-items:flex-start;flex-direction:column}.tagline{display:none}.tools{width:100%}.search{flex:1;min-width:0}.hero-grid{grid-template-columns:1fr}.hero{min-height:330px}.story-list{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.card img{height:110px}.card h3{font-size:14px}.breaking{align-items:flex-start;font-size:13px}.panel form{grid-template-columns:1fr}.panel textarea,.form-actions{grid-column:auto}.manage-item{flex-direction:column;align-items:flex-start}}
@@ -142,7 +157,7 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
           <input type="file" id="imageFile" accept="image/*">
         </label>
         <textarea name="content" id="fieldContent" placeholder="Текст новини" required></textarea>
-        <p style="grid-column:1/-1;margin:-5px 0 0;color:#687587;font-size:12px">Форматуйте текст, додавайте посилання на першоджерела, фото, відео та таблиці за допомогою панелі редактора.</p>
+        <p style="grid-column:1/-1;margin:-5px 0 0;color:#687587;font-size:12px">Щоб додати першоджерело: виділіть слово або фразу (наприклад, «повідомила»), натисніть «Джерело» на панелі редактора та вставте адресу сайту. Посилання відкриватиметься в новій вкладці.</p>
         <div class="form-actions">
           <button class="primary" type="submit" id="submitBtn">Опублікувати</button>
           <button type="button" class="secondary" id="cancelEditBtn" style="display:none">Скасувати редагування</button>
@@ -482,6 +497,8 @@ function openArticle(item) {
     img.style.display = "none";
   }
   document.getElementById("articleModal").classList.add("open");
+  document.body.classList.add("article-open");
+  document.getElementById("closeModal").focus();
 }
 
 function renderHero(list) {
@@ -692,11 +709,19 @@ document.getElementById("newsForm").addEventListener("submit", async e => {
   await loadArticles();
 });
 
-document.getElementById("closeModal").addEventListener("click", () =>
-  document.getElementById("articleModal").classList.remove("open")
-);
+function closeArticleModal() {
+  document.getElementById("articleModal").classList.remove("open");
+  document.body.classList.remove("article-open");
+}
+
+document.getElementById("closeModal").addEventListener("click", closeArticleModal);
 document.getElementById("articleModal").addEventListener("click", e => {
-  if (e.target.id === "articleModal") e.currentTarget.classList.remove("open");
+  if (e.target.id === "articleModal") closeArticleModal();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && document.getElementById("articleModal").classList.contains("open")) {
+    closeArticleModal();
+  }
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -709,7 +734,7 @@ tinymce.init({
   height: 420,
   menubar: "edit view insert format table",
   plugins: "autolink lists link image media table code help wordcount",
-  toolbar: "undo redo | blocks | fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | link unlink | image media table blockquote | removeformat | code",
+  toolbar: "undo redo | blocks | fontfamily fontsize | bold italic underline strikethrough | forecolor backcolor | alignleft aligncenter alignright alignjustify | bullist numlist | outdent indent | link unlink sourceLink | image media table blockquote | removeformat | code",
   toolbar_mode: "sliding",
   branding: false,
   promotion: false,
@@ -724,6 +749,41 @@ tinymce.init({
   content_style: "body{font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6} img,video{max-width:100%;height:auto}",
   language: "uk",
   setup: editor => {
+    // Окрема зрозуміла кнопка для додавання посилання на першоджерело.
+    editor.ui.registry.addButton("sourceLink", {
+      text: "Джерело",
+      tooltip: "Додати посилання на першоджерело до виділеного слова або фрази",
+      onAction: () => {
+        const selectedText = editor.selection.getContent({ format: "text" }).trim();
+        if (!selectedText) {
+          window.alert("Спочатку виділіть слово або фразу, до якої потрібно додати посилання.");
+          return;
+        }
+
+        const enteredUrl = window.prompt("Вставте повну адресу першоджерела (https://...):", "https://");
+        if (!enteredUrl) return;
+
+        let parsedUrl;
+        try {
+          parsedUrl = new URL(enteredUrl.trim());
+        } catch (_) {
+          window.alert("Введіть коректну адресу, наприклад https://example.com/news");
+          return;
+        }
+        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
+          window.alert("Для посилання дозволені лише адреси http:// або https://");
+          return;
+        }
+
+        editor.execCommand("mceInsertLink", false, {
+          href: parsedUrl.href,
+          target: "_blank",
+          rel: "noopener noreferrer"
+        });
+        editor.focus();
+      }
+    });
+
     editor.on("change input undo redo", () => editor.save());
   }
 }).then(() => {
