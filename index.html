@@ -186,7 +186,7 @@ footer{background:var(--navy);color:#dce5ef;padding:28px 0;margin-top:25px}foote
           <span>Або завантажити фото з телефону / ПК:</span>
           <input type="file" id="imageFile" accept="image/*">
         </label>
-        <textarea name="content" id="fieldContent" placeholder="Текст новини" required></textarea>
+        <textarea name="content" id="fieldContent" placeholder="Текст новини"></textarea>
         <p style="grid-column:1/-1;margin:-5px 0 0;color:#687587;font-size:12px">Щоб додати першоджерело: виділіть слово або фразу (наприклад, «повідомила»), натисніть «Джерело» на панелі редактора та вставте адресу сайту. Посилання відкриватиметься в новій вкладці.</p>
         <section class="layout-settings" aria-label="Індивідуальне оформлення заголовка">
           <h3>Оформлення заголовка цієї новини</h3>
@@ -543,7 +543,10 @@ document.getElementById("suggestForm").addEventListener("submit", async e => {
     content: f.get("content").trim(),
     status: "pending"
   };
-
+if (!payload.content) {
+  status.textContent = "Введіть текст новини.";
+  return;
+}
   const { error } = await db.from("news").insert([payload]);
   if (error) {
     status.style.color = "#d71920";
