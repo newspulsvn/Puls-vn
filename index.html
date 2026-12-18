@@ -10,7 +10,22 @@
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
 
 <style>
-    .article-views {
+    .news-date {
+  display: block;
+  color: #687587;
+  font-size: 13px;
+  margin: 5px 0 12px;
+}
+#modalDate {
+  width: min(100%, 1000px);
+  margin: 0 auto 18px;
+  text-align: center;
+  font-size: 14px;
+}
+.hero .news-date { color: rgba(255,255,255,.82); margin: 5px 0 0; }
+.story .news-date { margin: 4px 0 0; font-size: 11px; }
+.card .news-date { margin: 2px 0 8px; }
+.article-views {
   width: min(100%, 1000px);
   margin: 24px auto 8px;
   padding-top: 14px;
@@ -300,6 +315,7 @@ placeholder="Текст новини"></textarea>
     <button class="modal-close" id="closeModal" aria-label="Закрити">&times;</button>
     <span class="tag" id="modalCat"></span>
     <h2 id="modalTitle"></h2>
+<div id="modalDate" class="news-date"></div>
 <img id="modalImg" alt="" style="display:none">
     <div class="modal-body" id="modalContent"></div>
       <div id="modalViews" class="article-views">
@@ -488,7 +504,7 @@ function startEdit(item) {
 async function approveArticle(id) {
   const status = document.getElementById("formStatus");
   status.textContent = "Публікація...";
-  const { error } = await db.from("news").update({ status: "published" }).eq("id", id);
+  const { error } = await db.from("news").update({ status: "published", published_at: new Date().toISOString() }).eq("id", id);
   if (error) {
     status.textContent = "Помилка публікації: " + error.message;
     return;
@@ -697,6 +713,21 @@ function articlePlainText(html) {
   box.innerHTML = sanitizeArticleHtml(html || "");
   return (box.textContent || "").replace(/\s+/g, " ").trim();
 }
+// Форматування дати публікації українською мовою.
+function formatNewsDate(value) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  return date.toLocaleString("uk-UA", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    timeZone: "Europe/Kyiv"
+  });
+}
+
 /*лічильник переглядів*/
   function recordArticleView(item) {
   const viewsElement = document.getElementById("modalViews");
@@ -736,6 +767,7 @@ function articlePlainText(html) {
 function openArticle(item) {
   document.getElementById("modalCat").textContent = item.category || "Новини";
   document.getElementById("modalTitle").textContent = item.title || "";
+  document.getElementById("modalDate").textContent = formatNewsDate(item.published_at);
 
   const savedLayout = displaySettings[`article:${item.id}`];
   const chosenLayout = savedLayout
@@ -841,7 +873,8 @@ function renderHero(list) {
   heroImg.onerror = () => { heroImg.src = FALLBACK_IMG; };
   const heroContent = document.createElement("div");
   heroContent.className = "hero-content";
-  heroContent.innerHTML = `<span class="tag">${main.category || "Новини"}</span><h2></h2><div class="meta">Пульс Вінниччини</div>`;
+  heroContent.innerHTML = `<span class="tag">${main.category || "Новини"}</span><h2></h2><div class="meta">Пульс Вінниччини</div><small class="news-date"></small>`;
+  heroContent.querySelector(".news-date").textContent = formatNewsDate(main.published_at);
   heroContent.querySelector("h2").textContent = main.title || "";
   heroEl.append(heroImg, heroContent);
   heroEl.addEventListener("click", () => openArticleInNewTab(main));
@@ -860,7 +893,10 @@ function renderHero(list) {
     h3.textContent = st.title || "";
     const small = document.createElement("small");
     small.textContent = st.category || "Новини";
-    div.append(h3, small);
+    const date = document.createElement("small");
+    date.className = "news-date";
+    date.textContent = formatNewsDate(st.published_at);
+    div.append(h3, small, date);
     el.append(img, div);
     el.addEventListener("click", () => openArticleInNewTab(st));
     storyList.append(el);
@@ -925,9 +961,12 @@ function render() {
     tag.textContent = n.category || "Новини";
     const h = document.createElement("h3");
     h.textContent = n.title || "";
+    const date = document.createElement("small");
+    date.className = "news-date";
+    date.textContent = formatNewsDate(n.published_at);
     const p = document.createElement("p");
     p.textContent = articlePlainText(n.content || "");
-    body.append(tag, h, p);
+    body.append(tag, h, date, p);
     card.append(img, body);
     card.addEventListener("click", () => openArticleInNewTab(n));
     feed.append(card);
