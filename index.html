@@ -934,7 +934,17 @@ function render() {
     return matchCat && matchQuery;
   });
 
-  renderHero(filtered);
+  // У розділі «Надзвичайні події» приховуємо і заголовок, і блок головних новин.
+  const heroTitle = heroGrid.previousElementSibling;
+  if (activeCat === "Надзвичайні події") {
+    heroGrid.innerHTML = "";
+    heroGrid.style.display = "none";
+    if (heroTitle) heroTitle.style.display = "none";
+  } else {
+    heroGrid.style.display = "";
+    if (heroTitle) heroTitle.style.display = "";
+    renderHero(filtered);
+  }
 
   const feedTitle = document.getElementById("feedTitle");
   const baseTitle = activeCat === "Усі" ? "Останні публікації" : activeCat;
