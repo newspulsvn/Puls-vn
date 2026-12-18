@@ -934,17 +934,18 @@ function render() {
     return matchCat && matchQuery;
   });
 
-  // У розділі «Надзвичайні події» приховуємо і заголовок, і блок головних новин.
-  const heroTitle = heroGrid.previousElementSibling;
-  if (activeCat === "Надзвичайні події") {
-    heroGrid.innerHTML = "";
-    heroGrid.style.display = "none";
-    if (heroTitle) heroTitle.style.display = "none";
-  } else {
-    heroGrid.style.display = "";
-    if (heroTitle) heroTitle.style.display = "";
-    renderHero(filtered);
-  }
+// Головні новини показуємо тільки на головній сторінці.
+const heroTitle = heroGrid.previousElementSibling;
+
+if (activeCat === "Усі") {
+  if (heroTitle) heroTitle.style.display = "";
+  heroGrid.style.display = "";
+  renderHero(filtered);
+} else {
+  if (heroTitle) heroTitle.style.display = "none";
+  heroGrid.style.display = "none";
+  heroGrid.innerHTML = "";
+}
 
   const feedTitle = document.getElementById("feedTitle");
   const baseTitle = activeCat === "Усі" ? "Останні публікації" : activeCat;
